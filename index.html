@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ Neto Copa Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Partículas de fundo -->
+<div class="particles" id="particles"></div>
+
+<!-- TELA INICIAL -->
+<div class="screen active" id="screen-home">
+  <div class="home-wrap">
+    <div class="badge">by @digodot</div>
+    <div class="ball-logo">⚽</div>
+    <h1 class="game-title">NETO<br><span>COPA</span><br>GAME</h1>
+    <p class="tagline">O maior quiz de futebol do Brasil 🇧🇷</p>
+
+    <div class="card setup-card">
+      <label>Jogador 1</label>
+      <input id="p1" type="text" placeholder="Seu nome" maxlength="20" autocomplete="off">
+      <label>Jogador 2 <span class="optional">(opcional)</span></label>
+      <input id="p2" type="text" placeholder="Nome do adversário" maxlength="20" autocomplete="off">
+      <div class="mode-selector">
+        <button class="mode-btn active" data-mode="20" onclick="setMode(this)">20 perguntas</button>
+        <button class="mode-btn" data-mode="10" onclick="setMode(this)">10 rápidas</button>
+        <button class="mode-btn" data-mode="30" onclick="setMode(this)">30 desafio</button>
+      </div>
+      <button class="btn-primary" onclick="startGame()">🚀 INICIAR JOGO</button>
+      <button class="btn-secondary" onclick="showScreen('screen-ranking')">🏆 RANKING</button>
+    </div>
+  </div>
+</div>
+
+<!-- TELA DO JOGO -->
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <div class="hud-player" id="hud-p1">
+      <span class="hud-name" id="name-p1">—</span>
+      <span class="hud-pts" id="pts-p1">0</span>
+    </div>
+    <div class="hud-center">
+      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+      <span id="q-counter">1/20</span>
+    </div>
+    <div class="hud-player right" id="hud-p2" style="visibility:hidden">
+      <span class="hud-name" id="name-p2">—</span>
+      <span class="hud-pts" id="pts-p2">0</span>
+    </div>
+  </div>
+
+  <div class="game-body">
+    <div class="category-badge" id="cat-badge">Categoria</div>
+    <div class="points-badge" id="pts-badge">+30 pts</div>
+    <h2 class="question-text" id="question"></h2>
+    <div class="options-grid" id="options"></div>
+    <div class="timer-ring">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" class="ring-bg"/>
+        <circle cx="60" cy="60" r="54" class="ring-fill" id="ring"/>
+      </svg>
+      <span class="timer-num" id="timer">15</span>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="turn-banner" id="turn-banner"></div>
+  </div>
+</div>
+
+<!-- TELA DE FIM -->
+<div class="screen" id="screen-end">
+  <div class="end-wrap">
+    <div class="trophy-anim" id="trophy">🏆</div>
+    <h2 class="end-title" id="end-title">FIM DE JOGO!</h2>
+    <div class="podium" id="podium"></div>
+
+    <div class="save-score card" id="save-form">
+      <p>Salvar no ranking global?</p>
+      <input id="rank-name" type="text" placeholder="Seu apelido" maxlength="20">
+      <button class="btn-primary" onclick="saveScore()">💾 SALVAR</button>
+      <button class="btn-secondary" onclick="document.getElementById('save-form').style.display='none'">Pular</button>
+    </div>
+
+    <div class="end-actions">
+      <button class="btn-primary" onclick="location.reload()">🔄 JOGAR NOVAMENTE</button>
+      <button class="btn-secondary" onclick="showScreen('screen-ranking')">🏆 VER RANKING</button>
+    </div>
+  </div>
+</div>
+
+<!-- TELA DE RANKING -->
+<div class="screen" id="screen-ranking">
+  <div class="ranking-wrap">
+    <button class="back-btn" onclick="showScreen('screen-home')">← VOLTAR</button>
+    <h2 class="ranking-title">🏆 RANKING GLOBAL</h2>
+    <div class="ranking-list" id="ranking-list">
+      <div class="loading">Carregando...</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/sounds.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
